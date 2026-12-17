@@ -71,6 +71,34 @@ button:disabled{opacity:.5}
 .cc .nm{display:flex;align-items:center;gap:10px;min-width:0}
 .cc .acts{display:flex;gap:6px}
 .fs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 2px 12px}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.ph button{width:auto;padding:6px 14px;font-size:13px;border-radius:999px}
+.sumline{color:var(--mut);font-size:14px;margin:4px 0 6px}
+.pr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mov .pr button.p{background:var(--ac);color:#fff}
+.paid{opacity:.55}
+.pill{font-weight:700;color:var(--out)}
+.pay{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.pay>div{flex:1;min-width:110px}
+.pay button{width:auto;padding:10px 16px}
+.pay button.g2{background:var(--bg);color:var(--mut)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
+.sec>span:last-child{font-weight:500;color:var(--mut);font-size:13px}
+.sec button{width:auto;padding:6px 14px;font-size:13px;border-radius:999px}
+.mg{border-bottom:1px solid var(--line)}
+.mg:last-child{border:0}
+.mg summary{cursor:pointer;list-style:none;padding:12px 0}
+.mg summary::-webkit-details-marker{display:none}
+.mh{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.mh b{text-transform:capitalize}
+.mh b::after{content:" ▾";color:var(--mut)}
+.mg[open] .mh b::after{content:" ▴"}
+.mc{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;margin-top:2px}
+.sm{font-size:13px;font-weight:500;color:var(--mut)}
+.ph b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.mny{position:relative}
+.mny::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mut);pointer-events:none}
+.mny input{padding-left:30px}
 .kv{display:flex;justify-content:space-between;font-size:14px;margin:3px 0}
 .tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;background:var(--card);border-radius:26px;padding:8px;display:flex;gap:2px;box-shadow:0 10px 40px rgba(20,23,43,.22);z-index:5}
 .tabs button{flex:1;width:auto;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:11px;font-weight:600;border-radius:18px}
@@ -102,13 +130,38 @@ button:disabled{opacity:.5}
 <div class="stat"><span class="dot" style="background:var(--out)"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><div><label>Gastos</label><b id="tg">$0</b></div></div>
 <div class="stat wide"><span class="dot" style="background:var(--ac)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.5 2.5-1.5"/></svg></span><div><label>Ahorro este mes</label><b id="ta">$0</b></div><div class="sp"><label>Ahorro acumulado</label><b id="tac">$0</b></div></div>
 </div>
+<div class="fs" id="ptot"></div>
+<div class="card" id="pcard">
+<div class="ph"><b>Gastos fijos mensuales</b><span id="pfs" class="sm"></span></div>
+<div id="pl" style="margin-top:6px"></div>
+</div>
+<div class="card" id="ocard">
+<div class="ph"><b>Gastos ocasionales</b><button id="pa">+ Agregar</button></div>
+<div id="pform" class="hide" style="margin:12px 0">
+<div class="sumline">Solo para este mes. Los que se repiten cada mes se crean en Ajustes.</div>
+<div class="row"><div><label>Nombre</label><input id="pn" placeholder="Ej: Regalo de cumpleaños"></div><div><label>Monto (COP)</label><div class="mny"><input id="pmo" type="number" inputmode="numeric" min="0"></div></div></div>
+<div class="row" style="margin-top:8px"><div><label>Categoría</label><input id="pc" list="dlc" placeholder="Ej: Otros"><datalist id="dlc"></datalist></div><div><label>Día de pago (opcional)</label><input id="pd" type="number" inputmode="numeric" min="1" max="31"></div></div>
+<button id="psave" style="margin-top:10px">Guardar ocasional</button>
+</div>
+<div class="sumline" id="pos"></div>
+<div id="po"></div>
+</div>
+<div class="card" id="lcard">
+<div class="ph"><b>Me deben (préstamos)</b><button id="la">+ Agregar</button></div>
+<div id="lform" class="hide" style="margin:12px 0">
+<div class="row"><div><label>Descripción</label><input id="ld" placeholder="Ej: Juan - préstamo"></div><div><label>Valor (COP)</label><div class="mny"><input id="lv" type="number" inputmode="numeric" min="0"></div></div></div>
+<button id="lsave" style="margin-top:10px">Guardar préstamo</button>
+</div>
+<div class="sumline" id="lsum"></div>
+<div id="ll"></div>
+</div>
 <div class="card"><b>Gastos por categoría</b><div id="cats" style="margin-top:12px"></div></div>
 </section>
 
 <section id="add" class="hide">
 <div class="card">
 <div class="seg"><button class="on out" data-tipo="Gasto">Gasto</button><button class="in" data-tipo="Ingreso">Ingreso</button><button class="sv" data-tipo="Ahorro">Ahorro</button></div>
-<div class="row"><div><label>Fecha</label><input id="f" type="date"></div><div><label>Monto (COP)</label><input id="m" type="number" inputmode="numeric" min="0"></div></div>
+<div class="row"><div><label>Fecha</label><input id="f" type="date"></div><div><label>Monto (COP)</label><div class="mny"><input id="m" type="number" inputmode="numeric" min="0"></div></div></div>
 <div class="row" style="margin-top:8px"><div><label>Categoría</label><select id="c"></select></div><div><label>Descripción</label><input id="ds" placeholder="Opcional"></div></div>
 <div id="cow" class="hide" style="margin-top:8px"><label>Nueva categoría</label><input id="co" placeholder="Escribe el nombre"></div>
 <button id="save" style="margin-top:12px">Guardar movimiento</button>
@@ -119,7 +172,7 @@ button:disabled{opacity:.5}
 <div class="card">
 <input id="fq" type="search" placeholder="Buscar por descripción o categoría">
 <div class="row" style="margin-top:8px"><div><label>Tipo</label><select id="ft"><option value="">Todos</option><option>Gasto</option><option>Ingreso</option><option>Ahorro</option></select></div><div><label>Categoría</label><select id="fc"></select></div></div>
-<div class="row" style="margin-top:8px"><div><label>Período</label><select id="fp"><option value="mes">Mes seleccionado</option><option value="todo">Todos los meses</option></select></div><div style="display:flex;align-items:flex-end"><button id="fx" style="background:var(--bg);color:var(--mut)">Limpiar filtros</button></div></div>
+<div class="row" style="margin-top:8px"><div><label>Período</label><select id="fp"><option value="mes">Mes seleccionado</option><option value="todo">Todos los meses (resumen por mes)</option></select></div><div style="display:flex;align-items:flex-end"><button id="fx" style="background:var(--bg);color:var(--mut)">Limpiar filtros</button></div></div>
 </div>
 <div class="fs" id="fs"></div>
 <div class="card" id="list"></div>
@@ -131,10 +184,10 @@ button:disabled{opacity:.5}
 <div class="card"><b>Registrar compra o pago</b>
 <div class="seg" id="tseg" style="margin-top:10px"><button class="on out" data-tt="Compra">Compra</button><button class="in" data-tt="Pago">Pago</button></div>
 <div class="row"><div><label>Tarjeta</label><select id="tsel"></select></div><div><label>Fecha</label><input id="tf" type="date"></div></div>
-<div class="row" style="margin-top:8px"><div><label>Monto (COP)</label><input id="tm" type="number" inputmode="numeric" min="0"></div><div><label>Descripción</label><input id="tds" placeholder="Opcional"></div></div>
+<div class="row" style="margin-top:8px"><div><label>Monto (COP)</label><div class="mny"><input id="tm" type="number" inputmode="numeric" min="0"></div></div><div><label>Descripción</label><input id="tds" placeholder="Opcional"></div></div>
 <button id="tsave" style="margin-top:12px">Guardar movimiento</button></div>
 <div class="card"><b>Nueva tarjeta</b>
-<div class="row" style="margin-top:10px"><div><label>Nombre</label><input id="tn" placeholder="Ej: Visa Bancolombia"></div><div><label>Cupo total (COP)</label><input id="tcu" type="number" inputmode="numeric" min="0"></div></div>
+<div class="row" style="margin-top:10px"><div><label>Nombre</label><input id="tn" placeholder="Ej: Visa Bancolombia"></div><div><label>Cupo total (COP)</label><div class="mny"><input id="tcu" type="number" inputmode="numeric" min="0"></div></div></div>
 <div style="margin-top:8px"><label>Logo de la empresa (opcional)</label><div style="display:flex;gap:10px;align-items:center"><input id="tlg" type="file" accept="image/*"><img id="tlp" class="lg hide" alt=""></div></div>
 <button id="tadd" style="margin-top:12px">Agregar tarjeta</button></div>
 <div class="card" id="tlist"></div>
@@ -148,6 +201,13 @@ button:disabled{opacity:.5}
 <button id="su" style="margin-top:10px">Guardar y sincronizar</button>
 <p style="color:var(--mut);font-size:14px">Los datos se guardan en tu hoja de Google, en la pestaña “Movimientos”.</p>
 </div>
+<div class="card"><b>Gastos fijos mensuales</b>
+<p style="color:var(--mut);font-size:14px;margin:6px 0 12px">Los que pagas todos los meses. Salen solos en “Pendientes del mes”, en Resumen.</p>
+<div class="row"><div><label>Nombre</label><input id="fn" placeholder="Ej: Arriendo"></div><div><label>Valor (COP)</label><div class="mny"><input id="fm" type="number" inputmode="numeric" min="0"></div></div></div>
+<div class="row" style="margin-top:8px"><div><label>Categoría</label><input id="fk" list="dlc" placeholder="Ej: Vivienda"></div><div><label>Día de pago (opcional)</label><input id="fd" type="number" inputmode="numeric" min="1" max="31"></div></div>
+<button id="fsave" style="margin-top:10px">Agregar gasto fijo</button>
+<div id="fl" style="margin-top:14px"></div>
+</div>
 </section>
 </div>
 
@@ -158,14 +218,14 @@ const PAL=["#5b4bff","#12a37f","#f0566a","#f59e0b","#0ea5e9","#a855f7","#14b8a6"
 const CG=["linear-gradient(135deg,#4b3df0,#8b6cff)","linear-gradient(135deg,#0f766e,#34d3a5)","linear-gradient(135deg,#be2f5b,#ff7a8a)","linear-gradient(135deg,#1c2142,#46508f)"];
 const colorFor=c=>PAL[[...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%PAL.length];
 const cop=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
-let data=[],tarj=[],tmov=[],tipo="Gasto",url="";
-try{url=localStorage.getItem("fin_url")||"";const a=JSON.parse(localStorage.getItem("fin_all")||"{}");data=a.data||[];tarj=a.tarj||[];tmov=a.tmov||[]}catch(e){}
-function cache(){try{localStorage.setItem("fin_all",JSON.stringify({data,tarj,tmov}))}catch(e){}}
+let data=[],tarj=[],tmov=[],fijos=[],prest=[],tipo="Gasto",url="";
+try{url=localStorage.getItem("fin_url")||"";const a=JSON.parse(localStorage.getItem("fin_all")||"{}");data=a.data||[];tarj=a.tarj||[];tmov=a.tmov||[];fijos=a.fijos||[];prest=a.prest||[]}catch(e){}
+function cache(){try{localStorage.setItem("fin_all",JSON.stringify({data,tarj,tmov,fijos,prest}))}catch(e){}}
 const hoy=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 $("#f").value=hoy;$("#tf").value=hoy;$("#mes").value=hoy.slice(0,7);$("#url").value=url;
 
 function msg(t){$("#msg").textContent=t||""}
-function online(){const o=navigator.onLine;$("#off").style.display=o?"none":"block";["#save","#tsave","#tadd"].forEach(x=>$(x).disabled=!o)}
+function online(){const o=navigator.onLine;$("#off").style.display=o?"none":"block";["#save","#tsave","#tadd","#psave","#fsave","#lsave"].forEach(x=>$(x).disabled=!o)}
 addEventListener("online",online);addEventListener("offline",online);online();
 
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
@@ -183,7 +243,7 @@ function fillCats(){const sel=$("#c").value;$("#c").innerHTML=catsFor(tipo).map(
 $("#c").onchange=toggleOtra;
 fillCats();
 
-function render(){renderT();fillCats();
+function render(){renderT();fillCats();renderP();renderF();renderL();
   const mes=$("#mes").value;
   const d=data.filter(x=>x.fecha.startsWith(mes)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
   const ti=d.filter(x=>x.tipo=="Ingreso").reduce((s,x)=>s+x.monto,0);
@@ -195,6 +255,7 @@ function render(){renderT();fillCats();
   $("#cats").innerHTML=es.length?es.map(([c,v])=>`<div class="crow"><span><i class="sw" style="background:${colorFor(c)}"></i>${c}</span><b>${cop(v)}</b></div><div class="bar"><i style="width:${v/tg*100}%;background:${colorFor(c)}"></i></div>`).join(""):"<span style='color:var(--mut)'>Aún no hay gastos este mes.</span>";
   renderList();
 }
+const mstate={};
 function mlist(){const mes=$("#mes").value;return data.filter(x=>x.fecha.startsWith(mes)).sort((a,b)=>b.fecha.localeCompare(a.fecha))}
 function renderList(){
   const t=$("#ft").value,csel=$("#fc").value;
@@ -206,9 +267,23 @@ function renderList(){
   const L=base.filter(x=>(!t||x.tipo==t)&&(!c||x.categoria==c)&&(!q||(x.categoria+" "+(x.descripcion||"")).toLowerCase().includes(q)));
   const sm={Gasto:0,Ingreso:0,Ahorro:0};L.forEach(x=>{sm[x.tipo]=(sm[x.tipo]||0)+x.monto});
   $("#fs").innerHTML=`<b>${L.length} movimiento${L.length==1?"":"s"}</b>`+[["Ingreso","in","Ingresos"],["Gasto","out","Gastos"],["Ahorro","sav","Ahorro"]].filter(a=>sm[a[0]]).map(a=>`<span class="${a[1]}">${a[2]} ${cop(sm[a[0]])}</span>`).join("");
-  $("#list").innerHTML=L.length?L.map(x=>`<div class="mov"><span class="ic" style="background:${colorFor(x.categoria)}">${x.categoria[0]}</span><div class="d"><b>${x.categoria}</b><small>${x.fecha}${x.tipo=="Ahorro"?" · Ahorro":""}${x.descripcion?" · "+esc(x.descripcion):""}</small></div><b class="${x.tipo=="Ingreso"?"in":x.tipo=="Ahorro"?"sav":"out"}">${x.tipo=="Ingreso"?"+":x.tipo=="Ahorro"?"":"−"}${cop(x.monto)}</b><button data-id="${x.id}">Borrar</button></div>`).join(""):"<span style='color:var(--mut)'>No hay movimientos con estos filtros.</span>";
+  const rowH=x=>`<div class="mov"><span class="ic" style="background:${colorFor(x.categoria)}">${x.categoria[0]}</span><div class="d"><b>${x.categoria}</b><small>${x.fecha}${x.tipo=="Ahorro"?" · Ahorro":""}${x.descripcion?" · "+esc(x.descripcion):""}</small></div><b class="${x.tipo=="Ingreso"?"in":x.tipo=="Ahorro"?"sav":"out"}">${x.tipo=="Ingreso"?"+":x.tipo=="Ahorro"?"":"−"}${cop(x.monto)}</b><button data-id="${x.id}">Borrar</button></div>`;
+  const todo=$("#fp").value=="todo";
+  let out;
+  if(!L.length){out="<span style='color:var(--mut)'>No hay movimientos con estos filtros.</span>"}
+  else if(!todo){out=L.map(rowH).join("")}
+  else{
+    const g={};L.forEach(x=>{const k=x.fecha.slice(0,7);(g[k]=g[k]||[]).push(x)});
+    out=Object.keys(g).sort().reverse().map((k,i)=>{
+      const a=g[k],t=ty=>a.filter(x=>x.tipo==ty).reduce((s,x)=>s+x.monto,0),ing=t("Ingreso"),gas=t("Gasto"),aho=t("Ahorro"),bal=ing-gas-aho;
+      const [yy,mm]=k.split("-"),nom=new Date(+yy,+mm-1,1).toLocaleDateString("es-CO",{month:"long",year:"numeric"});
+      const op=mstate[k]===undefined?i==0:mstate[k];
+      return `<details class="mg" data-k="${k}"${op?" open":""}><summary><div class="mh"><b>${nom}</b><span class="${bal>=0?"in":"out"}">${cop(bal)}</span></div><div class="mc"><span class="in">Ingresos ${cop(ing)}</span><span class="out">Gastos ${cop(gas)}</span><span class="sav">Ahorro ${cop(aho)}</span><span style="color:var(--mut)">${a.length} mov.</span></div></summary>${a.map(rowH).join("")}</details>`}).join("")
+  }
+  $("#list").innerHTML=out;
 }
 $("#fq").oninput=renderList;
+$("#list").addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)mstate[k]=e.target.open},true);
 ["#ft","#fc","#fp"].forEach(i=>$(i).onchange=renderList);
 $("#fx").onclick=()=>{$("#fq").value="";$("#ft").value="";$("#fc").value="";$("#fp").value="mes";renderList()};
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -220,7 +295,7 @@ async function post(o){
 }
 async function load(){
   if(!url){msg("Pega la URL de tu Google Apps Script en Ajustes para guardar en tu hoja.");render();return}
-  try{msg("Sincronizando…");const r=await fetch(url);const j=await r.json();if(Array.isArray(j)){data=j}else{data=j.movimientos||[];tarj=j.tarjetas||[];tmov=j.tarjetaMovs||[]}
+  try{msg("Sincronizando…");const r=await fetch(url);const j=await r.json();if(Array.isArray(j)){data=j}else{data=j.movimientos||[];tarj=j.tarjetas||[];tmov=j.tarjetaMovs||[];fijos=j.fijos||[];prest=j.prestamos||[]}
     cache();msg("")}
   catch(e){msg("No se pudo sincronizar. Revisa la URL en Ajustes.")}
   render();
@@ -314,6 +389,109 @@ $("#tlist").onclick=async e=>{
   if(!confirm("¿Borrar este movimiento?"))return;
   try{await post({action:"delCardMov",id});tmov=tmov.filter(x=>x.id!==id);cache();render()}
   catch(err){msg("No se pudo borrar.")}
+};
+let pt="Ocasional",payId="";
+function pend(m){return fijos.filter(f=>f.tipo=="Ocasional"?f.mes==m:f.mes<=m).map(f=>({f,paid:data.some(x=>x.fijoId===f.id&&(f.tipo=="Ocasional"||x.fecha.startsWith(m)))})).sort((a,b)=>(a.paid-b.paid)||((Number(a.f.dia)||99)-(Number(b.f.dia)||99))||a.f.nombre.localeCompare(b.f.nombre))}
+function renderP(){
+  const m=$("#mes").value,L=pend(m),hm=hoy.slice(0,7),hd=Number(hoy.slice(8));
+  const F=L.filter(x=>x.f.tipo!="Ocasional"),O=L.filter(x=>x.f.tipo=="Ocasional");
+  const falt=a=>a.filter(x=>!x.paid),tot=a=>a.reduce((s,x)=>s+x.f.monto,0);
+  const sub=a=>!a.length?"":falt(a).length?`Faltan ${falt(a).length} · ${cop(tot(falt(a)))}`:"Todo pagado ✓";
+  const all=falt(L),dm=data.filter(x=>x.fecha.startsWith(m)),sm=t=>dm.filter(x=>x.tipo==t).reduce((a,x)=>a+x.monto,0);
+  $("#dlc").innerHTML=catsFor("Gasto").map(c=>`<option value="${esc(c)}">`).join("");
+  $("#ptot").innerHTML=!L.length?"":all.length?`<b>Total pendiente: ${cop(tot(all))}</b><span>Después de pagar todo te quedarían ${cop(sm("Ingreso")-sm("Gasto")-sm("Ahorro")-tot(all))}</span>`:"<b>Todo pagado este mes ✓</b>";
+  $("#pfs").textContent=sub(F);$("#pos").textContent=sub(O);
+  const html=({f,paid})=>{
+    const venc=!paid&&f.dia&&m==hm&&hd>Number(f.dia);
+    const row=`<div class="mov${paid?" paid":""}"><span class="ic" style="background:${colorFor(f.categoria||"?")}">${esc((f.categoria||"?")[0])}</span><div class="d"><b>${esc(f.nombre)}</b><small>${esc(f.categoria)}${f.dia?" · día "+f.dia:""}${venc?' · <span class="pill">vencido</span>':""}</small></div><div class="pr"><b>${cop(f.monto)}</b><div style="display:flex;gap:6px;align-items:center">${paid?'<span class="in" style="font-size:12px;font-weight:700">✓ Pagado</span>':`<button class="p" data-pay="${f.id}">Pagar</button>`}${f.tipo=="Ocasional"?`<button data-pdel="${f.id}">Quitar</button>`:""}</div></div></div>`;
+    const pay=payId===f.id&&!paid?`<div class="pay"><div style="flex-basis:100%"><b>Pagar ${esc(f.nombre)}</b> · valor del mes: <b>${cop(f.monto)}</b></div><div><label>Valor a pagar</label><div class="mny"><input id="pm" type="number" inputmode="numeric" value="${f.monto}"></div></div><div><label>Fecha</label><input id="pf" type="date" value="${m==hm?hoy:m+"-01"}"></div><button data-pok="${f.id}">Confirmar</button><button class="g2" data-pno="1">Cancelar</button></div>`:"";
+    return row+pay};
+  $("#pl").innerHTML=F.length?F.map(html).join(""):"<span style='color:var(--mut)'>Crea tus gastos fijos en Ajustes y saldrán aquí cada mes.</span>";
+  $("#po").innerHTML=O.length?O.map(html).join(""):"<span style='color:var(--mut)'>No hay pagos ocasionales este mes.</span>";
+}
+async function pagar(f){
+  const monto=Number($("#pm").value),fecha=$("#pf").value;
+  if(!navigator.onLine){msg("Sin conexión: no registres pagos ahora.");return}
+  if(!(monto>0)||!fecha){msg("Escribe un monto y una fecha.");return}
+  const mov={action:"add",id:String(Date.now()),fecha,tipo:"Gasto",categoria:f.categoria,descripcion:f.nombre,monto,fijoId:f.id};
+  msg("Guardando…");
+  try{await post(mov);data.push(mov);cache();payId="";msg(`Pago registrado: ${f.nombre} · ${cop(monto)}`);render()}
+  catch(e){msg("No se pudo guardar. Inténtalo de nuevo.")}
+}
+$("#pa").onclick=()=>{const h=$("#pform").classList.toggle("hide");$("#pa").textContent=h?"+ Agregar":"Cerrar"};
+$("#psave").onclick=async()=>{
+  if(!url){msg("Primero configura la URL en Ajustes.");return}
+  const nombre=$("#pn").value.trim(),monto=Number($("#pmo").value),dia=Number($("#pd").value)||"";
+  if(!nombre||!(monto>0)){msg("Escribe el nombre y un monto mayor a 0.");return}
+  if(dia&&(dia<1||dia>31)){msg("El día debe estar entre 1 y 31.");return}
+  let categoria=$("#pc").value.trim()||"Otros";
+  categoria=catsFor("Gasto").find(c=>c.toLowerCase()==categoria.toLowerCase())||categoria.charAt(0).toUpperCase()+categoria.slice(1);
+  const f={action:"addFijo",id:String(Date.now()),nombre,categoria,monto,dia,tipo:pt,mes:$("#mes").value};
+  msg("Guardando…");
+  try{await post(f);fijos.push(f);cache();["#pn","#pmo","#pc","#pd"].forEach(i=>$(i).value="");msg("Agregado a pendientes.");render()}
+  catch(e){msg("No se pudo guardar. Inténtalo de nuevo.")}
+};
+$("#pl").onclick=$("#po").onclick=async e=>{
+  const d=e.target.dataset||{};
+  if(d.pay){payId=d.pay;renderP();return}
+  if(d.pno){payId="";renderP();return}
+  if(d.pok){const f=fijos.find(x=>x.id===d.pok);if(f)await pagar(f);return}
+  if(d.pdel){
+    if(!confirm("¿Quitar este gasto de la lista? Los pagos ya registrados no se borran."))return;
+    try{await post({action:"delFijo",id:d.pdel});fijos=fijos.filter(x=>x.id!==d.pdel);cache();render()}
+    catch(err){msg("No se pudo quitar.")}
+  }
+};
+function renderF(){
+  const L=fijos.filter(f=>f.tipo=="Fijo").sort((a,b)=>((Number(a.dia)||99)-(Number(b.dia)||99))||a.nombre.localeCompare(b.nombre));
+  $("#fl").innerHTML=L.length?L.map(f=>`<div class="mov"><span class="ic" style="background:${colorFor(f.categoria||"?")}">${esc((f.categoria||"?")[0])}</span><div class="d"><b>${esc(f.nombre)}</b><small>${esc(f.categoria)}${f.dia?" · día "+f.dia:""}</small></div><b>${cop(f.monto)}</b><button data-fdel="${f.id}">Quitar</button></div>`).join(""):"<span style='color:var(--mut)'>Aún no tienes gastos fijos.</span>";
+}
+$("#fsave").onclick=async()=>{
+  if(!url){msg("Primero configura la URL arriba y guarda.");return}
+  const nombre=$("#fn").value.trim(),monto=Number($("#fm").value),dia=Number($("#fd").value)||"";
+  if(!nombre||!(monto>0)){msg("Escribe el nombre y un valor mayor a 0.");return}
+  if(dia&&(dia<1||dia>31)){msg("El día debe estar entre 1 y 31.");return}
+  let categoria=$("#fk").value.trim()||"Otros";
+  categoria=catsFor("Gasto").find(c=>c.toLowerCase()==categoria.toLowerCase())||categoria.charAt(0).toUpperCase()+categoria.slice(1);
+  const f={action:"addFijo",id:String(Date.now()),nombre,categoria,monto,dia,tipo:"Fijo",mes:hoy.slice(0,7)};
+  msg("Guardando…");
+  try{await post(f);fijos.push(f);cache();["#fn","#fm","#fk","#fd"].forEach(i=>$(i).value="");msg("Gasto fijo agregado. Saldrá cada mes en Pendientes.");render()}
+  catch(e){msg("No se pudo guardar. Inténtalo de nuevo.")}
+};
+$("#fl").onclick=async e=>{
+  const id=e.target.dataset&&e.target.dataset.fdel;if(!id)return;
+  if(!confirm("¿Quitar este gasto fijo? Dejará de salir cada mes. Los pagos ya registrados no se borran."))return;
+  try{await post({action:"delFijo",id});fijos=fijos.filter(x=>x.id!==id);cache();render()}
+  catch(err){msg("No se pudo quitar.")}
+};
+const lvis=m=>prest.filter(p=>p.mes<=m&&(!p.cancelado||p.cancelado>=m)).map(p=>({p,can:!!p.cancelado&&p.cancelado<=m})).sort((a,b)=>(a.can-b.can)||a.p.descripcion.localeCompare(b.p.descripcion));
+function renderL(){
+  const m=$("#mes").value,L=lvis(m),pe=L.filter(x=>!x.can),tot=pe.reduce((s,x)=>s+x.p.valor,0);
+  $("#lsum").innerHTML=!L.length?"":pe.length?`Total que te deben: <b>${cop(tot)}</b> · ${pe.length} ${pe.length==1?"préstamo":"préstamos"}`:"Nadie te debe por ahora ✓";
+  $("#ll").innerHTML=L.length?L.map(({p,can})=>`<div class="mov${can?" paid":""}"><span class="ic" style="background:${colorFor(p.descripcion)}">${esc((p.descripcion||"?")[0])}</span><div class="d"><b>${esc(p.descripcion)}</b><small>Desde ${p.mes}${can?" · cancelado":""}</small></div><div class="pr"><b>${cop(p.valor)}</b><div style="display:flex;gap:6px;align-items:center">${can?'<span class="in" style="font-size:12px;font-weight:700">✓ Cancelado</span>':`<button class="p" data-lcan="${p.id}">Cancelado</button>`}<button data-ldel="${p.id}">Quitar</button></div></div></div>`).join(""):"<span style='color:var(--mut)'>Nadie te debe por ahora. Agrega un préstamo con + Agregar.</span>";
+}
+$("#la").onclick=()=>{const h=$("#lform").classList.toggle("hide");$("#la").textContent=h?"+ Agregar":"Cerrar"};
+$("#lsave").onclick=async()=>{
+  if(!url){msg("Primero configura la URL en Ajustes.");return}
+  const descripcion=$("#ld").value.trim(),valor=Number($("#lv").value);
+  if(!descripcion||!(valor>0)){msg("Escribe la descripción y un valor mayor a 0.");return}
+  const p={action:"addPrestamo",id:String(Date.now()),descripcion,valor,mes:hoy.slice(0,7),cancelado:""};
+  msg("Guardando…");
+  try{await post(p);prest.push(p);cache();$("#ld").value="";$("#lv").value="";msg("Préstamo agregado.");render()}
+  catch(e){msg("No se pudo guardar. Inténtalo de nuevo.")}
+};
+$("#ll").onclick=async e=>{
+  const d=e.target.dataset||{};
+  if(d.lcan){
+    if(!confirm("¿Marcar como cancelado? Ya no saldrá en los próximos meses."))return;
+    const mes=hoy.slice(0,7);
+    try{await post({action:"cancelPrestamo",id:d.lcan,mes});const p=prest.find(x=>x.id===d.lcan);if(p)p.cancelado=mes;cache();msg("Préstamo cancelado.");render()}
+    catch(err){msg("No se pudo guardar. Inténtalo de nuevo.")}
+  }else if(d.ldel){
+    if(!confirm("¿Quitar este préstamo? Se borra del todo."))return;
+    try{await post({action:"delPrestamo",id:d.ldel});prest=prest.filter(x=>x.id!==d.ldel);cache();render()}
+    catch(err){msg("No se pudo quitar.")}
+  }
 };
 load();
 </script>
