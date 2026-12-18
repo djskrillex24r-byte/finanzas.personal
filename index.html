@@ -24,6 +24,8 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
 label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:4px}
 input,select,button{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
+input,select{font-size:16px;touch-action:manipulation}
+button{touch-action:manipulation}
 button{background:var(--ac);color:#fff;border:0;font-weight:700;cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.5}
@@ -219,7 +221,13 @@ const CG=["linear-gradient(135deg,#4b3df0,#8b6cff)","linear-gradient(135deg,#0f7
 const colorFor=c=>PAL[[...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%PAL.length];
 const cop=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
 let data=[],tarj=[],tmov=[],fijos=[],prest=[],tipo="Gasto",url="";
-try{url=localStorage.getItem("fin_url")||"";const a=JSON.parse(localStorage.getItem("fin_all")||"{}");data=a.data||[];tarj=a.tarj||[];tmov=a.tmov||[];fijos=a.fijos||[];prest=a.prest||[]}catch(e){}
+try{url=localStorage.getItem("fin_url")||"";const a=JSON.parse(localStorage.getItem("fin_all")||"{}");data=a.data||[];tarj=a.tarj||[];tmov=a.tmov||[];fijos=normF(a.fijos);prest=normP(a.prest)}catch(e){}
+function nm(v){
+  if(typeof v=="number"){if(v>30000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+v*864e5);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")}return "2000-01"}
+  v=String(v==null?"":v);const m=v.match(/^(\d{4})-(\d{2})/);if(m)return m[1]+"-"+m[2];
+  const d=new Date(v);return isNaN(d)?"2000-01":d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function normF(a){return (a||[]).map(f=>({...f,mes:nm(f.mes)}))}
+function normP(a){return (a||[]).map(p=>({...p,mes:nm(p.mes),cancelado:(p.cancelado===""||p.cancelado==null)?"":nm(p.cancelado)}))}
 function cache(){try{localStorage.setItem("fin_all",JSON.stringify({data,tarj,tmov,fijos,prest}))}catch(e){}}
 const hoy=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 $("#f").value=hoy;$("#tf").value=hoy;$("#mes").value=hoy.slice(0,7);$("#url").value=url;
@@ -295,7 +303,7 @@ async function post(o){
 }
 async function load(){
   if(!url){msg("Pega la URL de tu Google Apps Script en Ajustes para guardar en tu hoja.");render();return}
-  try{msg("Sincronizando…");const r=await fetch(url);const j=await r.json();if(Array.isArray(j)){data=j}else{data=j.movimientos||[];tarj=j.tarjetas||[];tmov=j.tarjetaMovs||[];fijos=j.fijos||[];prest=j.prestamos||[]}
+  try{msg("Sincronizando…");const r=await fetch(url);const j=await r.json();if(Array.isArray(j)){data=j}else{data=j.movimientos||[];tarj=j.tarjetas||[];tmov=j.tarjetaMovs||[];fijos=normF(j.fijos);prest=normP(j.prestamos)}
     cache();msg("")}
   catch(e){msg("No se pudo sincronizar. Revisa la URL en Ajustes.")}
   render();
